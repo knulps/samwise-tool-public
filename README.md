@@ -8,6 +8,13 @@ Claude Code 세션 중 어디에 답해야 하는지 확인하고, 흩어진 아
 
 *The board running locally with fictional work and personal entries.*
 
+<details>
+<summary>View the mobile board</summary>
+
+<img src="docs/board-mobile.png" width="390" alt="The sample board in a single column at a 390-pixel viewport width">
+
+</details>
+
 ## Try the demo
 
 With Node.js 20 or newer, clone the repository and start the sample board.

@@ -114,11 +114,12 @@ header { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-b
   padding: 7px 13px; border-radius: 9px; cursor: pointer;
 }
 .filters button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-#capture { display: flex; gap: 7px; flex: 1; min-width: 300px; }
+#capture { display: flex; gap: 7px; flex: 1; min-width: min(300px, 100%); }
 #capture input {
-  flex: 1; padding: 8px 13px; border: 1px solid var(--line); border-radius: 9px;
+  flex: 1; min-width: 0; padding: 8px 13px; border: 1px solid var(--line); border-radius: 9px;
   background: var(--card); color: var(--fg); font-family: var(--font); font-size: 16px;
 }
+#capture button { flex-shrink: 0; }
 
 #error { background: var(--danger); color: #fff; font-weight: 600;
   padding: 10px 14px; border-radius: 9px; margin-bottom: 12px; }
@@ -130,7 +131,7 @@ header { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-b
 
 /* INBOX — 전체화면에서 한 줄이 끝까지 늘어지지 않게 여러 칸으로. 내용은 자르지 않는다. */
 #inbox-list { list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 10px;
   align-items: stretch; }
 #inbox-list li { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
   padding: 0; margin: 0; cursor: pointer; overflow: hidden; }
@@ -164,7 +165,7 @@ header { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-b
 #board { display: grid; grid-template-columns: repeat(5, minmax(210px, 1fr)); gap: 12px;
   align-items: stretch; }
 @media (max-width: 1500px) { #board { grid-template-columns: repeat(3, minmax(210px, 1fr)); } }
-@media (max-width: 900px) { #board { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { #board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* 칼럼 안쪽은 구획 패널 색을 그대로 두고 테두리로만 묶는다.
    바탕색과 같게 하면 구획 밖으로 뚫린 것처럼 보인다.
    높이는 위(#board)에서 서로 맞춘다. */
@@ -185,9 +186,10 @@ header { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-b
 .card .title { font-size: 17px; font-weight: 450; line-height: 1.5; color: var(--fg);
   overflow-wrap: anywhere; }
 .card .meta { color: var(--muted); font-size: 15px; font-weight: 400; margin-top: 6px;
-  font-variant-numeric: tabular-nums; }
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 /* 폴더 맥락 — 항목 상태가 아니라 주변 정보. 배지보다 한 톤 낮게. */
-.card .ctx { color: var(--muted); font-size: 14px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.card .ctx { color: var(--muted); font-size: 14px; margin-top: 6px;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .card .ctx.ask { color: var(--p1); font-weight: 700; }
 .pr { font-size: 14px; font-weight: 800; letter-spacing: 0.02em; }
 .pr-p0 { color: var(--p0); } .pr-p1 { color: var(--p1); }
@@ -206,7 +208,7 @@ header { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-b
 #drain-btn:disabled { opacity: 0.5; cursor: default; }
 
 #queued-list { list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 10px; }
 #queued-list .qcard { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
   padding: 11px 13px; cursor: pointer; }
 #queued-list .qcard:hover { border-color: var(--muted); }
@@ -228,7 +230,7 @@ header { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-b
    비우지 않고 감추는 갈래가 하나 생기면 접어 둔 내용이 그대로 드러난다. 미리 못 박는다. */
 #tool-list[hidden], #done-list[hidden] { display: none; }
 #tool-list, #done-list { margin-top: 12px; display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 10px; }
 #tool-list .card, #done-list .card { margin-bottom: 0; }
 /* 완료 카드는 한 톤 눌러 — 살아 있는 항목과 구분 */
 #done-list .card .title { color: var(--muted); }
@@ -655,3 +657,14 @@ body.drawer-open { overflow: hidden; }
   background: var(--card); color: var(--fg); font-family: var(--font); font-size: 16px;
   font-weight: 700; cursor: pointer; }
 .slugline { margin-top: 14px; font-size: 14.5px; color: var(--muted); overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  body { padding: 12px 12px 36px; }
+  header { gap: 7px; }
+  header button { padding: 7px 10px; }
+  #capture { flex-basis: 100%; }
+  section, main { padding: 12px; margin-bottom: 12px; }
+  #board { grid-template-columns: minmax(0, 1fr); }
+  #hud .gauges { flex-wrap: wrap; }
+  #hud .gauge { flex: 1 1 210px; min-width: 0; }
+}
