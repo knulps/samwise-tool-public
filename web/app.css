@@ -1,0 +1,657 @@
+/* Pretendard — web/fonts 에 넣어 뒀다. 인터넷 없이도 뜬다. */
+@font-face {
+  font-family: 'Pretendard Variable';
+  src: url('/fonts/PretendardVariable.woff2') format('woff2-variations');
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #e8e8ee;        /* 바탕 */
+  --surface: #f6f6f9;   /* 구획 패널 */
+  --card: #fff;         /* 카드 */
+  --fg: #131317;
+  --muted: #5a5a66;
+  --line: #dedee6;      /* 연한 선 — 구분은 면으로 하고 선은 거들기만 */
+  --p0: #b91c1c;
+  --p1: #b45309;
+  --p2: #1d4ed8;
+  --p3: #5a5a66;
+  --danger: #b91c1c;
+  --ok: #15803d; /* 돌고 있음 — 빨강은 멈춘 것처럼 읽힌다 */
+  /* 사람 손이 필요한 상태(답변 대기·계획 승인)를 칠하는 면.
+     오류(빨강)도 정보(파랑)도 아니고 "네가 와야 다음으로 간다" 는 뜻이라 앰버 계열을 쓴다.
+     라이트는 따뜻한 테라코타 면에 흰 글자, 다크는 어두운 갈색 면에 앰버 포인트다 —
+     다크에서 밝은 앰버를 면으로 깔고 흰 글자를 얹으면 대비가 거의 없다. */
+  --wait-bg: #c2410c;
+  --wait-fg: #fff;
+  /* 곁글(폴더명·미리보기)도 라이트에서는 흐리지 않는다 — 이 면 위에서는 90% 로 낮춰도
+     대비가 4.5:1 에 못 미친다(실측 4.48). 위계는 글자 크기와 굵기가 이미 만들고 있다. */
+  --wait-fg-dim: #fff;
+  --wait-accent: #fff;        /* 배지 면 */
+  --wait-accent-fg: #9a3412;  /* 배지 글자 — 작은 글씨라 면보다 한 단 짙게 잡는다 */
+  /* 알림 면. 카드와 같은 색으로 두면 보드 위에 떠도 뜬 줄을 모른다 — 면을 띄우고
+     테두리를 또렷하게 준다(카드 테두리는 대비가 1.2:1 이라 윤곽선 자체가 카드에 없는 신호다). */
+  --toast-bg: #fff;
+  --font: 'Pretendard Variable', Pretendard, 'Noto Sans KR', system-ui, sans-serif;
+}
+/* 다크 값은 두 곳에 같은 내용으로 있어야 한다 — OS 를 따라갈 때(media)와
+   테마 버튼으로 강제했을 때(.dark). 한쪽만 고치면 두 경로가 어긋난다. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #101014;
+    --surface: #1b1b21;
+    --card: #26262e;
+    --fg: #f0f0f4;
+    --muted: #bcbcca;
+    --line: #33333d;
+    --p0: #f87171;
+    --p1: #fbbf24;
+    --p2: #7dabfa;
+    --p3: #aeaebc;
+    --ok: #4ade80;
+    --wait-bg: #78350f;
+    --wait-fg: #fdead7;
+    --wait-fg-dim: color-mix(in srgb, #fdead7 80%, #78350f);
+    --wait-accent: #f59e0b;
+    --wait-accent-fg: #431a03;
+    --toast-bg: #363642;
+  }
+}
+:root.dark {
+  --bg: #101014;
+  --surface: #1b1b21;
+  --card: #26262e;
+  --fg: #f0f0f4;
+  --muted: #bcbcca;
+  --line: #33333d;
+  --p0: #f87171;
+  --p1: #fbbf24;
+  --p2: #7dabfa;
+  --p3: #aeaebc;
+  --ok: #4ade80;
+  --wait-bg: #78350f;
+  --wait-fg: #fdead7;
+  --wait-fg-dim: color-mix(in srgb, #fdead7 80%, #78350f);
+  --wait-accent: #f59e0b;
+  --wait-accent-fg: #431a03;
+  --toast-bg: #363642;
+}
+/* 스크롤바·기본 위젯 색도 테마를 따라가게 한다 */
+:root { color-scheme: light dark; }
+:root.light { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 20px 60px;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+h1 { font-size: 24px; font-weight: 800; margin: 0 16px 0 0; letter-spacing: -0.02em; }
+
+/* 큰 구획은 둥근 면으로 가른다. 선은 아주 연하게만. */
+section, main {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+h2 { font-size: 18px; font-weight: 800; margin: 0 0 14px; color: var(--fg); letter-spacing: -0.01em; }
+h2 span { font-weight: 600; color: var(--muted); }
+
+header { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 18px; }
+.filters button, header button {
+  border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  font-family: var(--font); font-size: 16px; font-weight: 600;
+  padding: 7px 13px; border-radius: 9px; cursor: pointer;
+}
+.filters button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#capture { display: flex; gap: 7px; flex: 1; min-width: 300px; }
+#capture input {
+  flex: 1; padding: 8px 13px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--card); color: var(--fg); font-family: var(--font); font-size: 16px;
+}
+
+#error { background: var(--danger); color: #fff; font-weight: 600;
+  padding: 10px 14px; border-radius: 9px; margin-bottom: 12px; }
+#triage-banner, #stale-banner, #overflow-banner { background: #fde68a; color: #4a3600;
+  font-weight: 600; padding: 10px 14px; border-radius: 9px; margin-bottom: 12px; }
+/* 서랍(backdrop z30/panel z31)이 떠 있어도 오류·보류 배너는 그 위에 보여야 한다 —
+   서랍에서 저장이 거절됐는데 배너가 어두운 막 뒤에 있으면 실패를 못 본다. */
+#error, #stale-banner { position: relative; z-index: 32; }
+
+/* INBOX — 전체화면에서 한 줄이 끝까지 늘어지지 않게 여러 칸으로. 내용은 자르지 않는다. */
+#inbox-list { list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 10px;
+  align-items: stretch; }
+#inbox-list li { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 0; margin: 0; cursor: pointer; overflow: hidden; }
+#inbox-list li:hover { border-color: var(--muted); }
+#inbox-list li.sel { border-color: var(--fg); }
+#inbox-list .when { background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 5px 8px 5px 14px; font-size: 14px; font-weight: 700; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#inbox-list .when .del { border: 1px solid transparent; background: transparent;
+  color: var(--muted); padding: 3px; border-radius: 6px; cursor: pointer;
+  display: inline-flex; align-items: center; flex: none; }
+#inbox-list .when .del:hover { border-color: var(--p0); color: var(--p0); }
+#inbox-list .when .del .ico { width: 16px; height: 16px; }
+#inbox-list .sum { padding: 11px 14px 0; font-size: 16.5px; font-weight: 700;
+  line-height: 1.45; overflow-wrap: anywhere; }
+#inbox-list .body { padding: 6px 14px 12px; font-size: 15.5px; line-height: 1.6;
+  color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+#inbox-list .sum + .body[hidden] { display: none; }
+#inbox-list .sum:last-child { padding-bottom: 12px; }
+/* 승격 시 패널 상단의 캡처 원문 — 폼과 대조하며 채우는 참조용 */
+#promote-src { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 13px; margin-bottom: 14px; }
+#promote-src .when { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 4px;
+  font-variant-numeric: tabular-nums; }
+#promote-src .src { font-size: 15.5px; color: var(--fg); line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* 보드 — 칼럼마다 둥근 면. */
+/* 칼럼 높이를 서로 맞춘다 — 빈 칸만 짧으면 눈에 거슬린다. */
+#board { display: grid; grid-template-columns: repeat(5, minmax(210px, 1fr)); gap: 12px;
+  align-items: stretch; }
+@media (max-width: 1500px) { #board { grid-template-columns: repeat(3, minmax(210px, 1fr)); } }
+@media (max-width: 900px) { #board { grid-template-columns: 1fr 1fr; } }
+/* 칼럼 안쪽은 구획 패널 색을 그대로 두고 테두리로만 묶는다.
+   바탕색과 같게 하면 구획 밖으로 뚫린 것처럼 보인다.
+   높이는 위(#board)에서 서로 맞춘다. */
+.col { background: transparent; border: 1px solid var(--line); border-radius: 11px;
+  padding: 13px; min-height: 128px; }
+.col .none { color: var(--muted); font-size: 15px; }
+.col > h3 { font-size: 16px; font-weight: 800; margin: 0 0 11px; color: var(--fg); }
+.col.overdue > h3 { color: var(--p0); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line);
+  border-radius: 9px; padding: 11px 13px; margin-bottom: 10px; cursor: pointer; }
+.card:last-child { margin-bottom: 0; }
+.card:hover { border-color: var(--muted); }
+.card.sel { border-color: var(--fg); border-left-color: var(--fg); }
+.card .row { display: flex; gap: 7px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+/* 제목과 부제는 크기(16 vs 14)와 색(본문색 vs 흐린색)으로 이미 갈린다.
+   굵기까지 올리면 카드가 전부 굵어져 강약이 사라진다 — 굵기는 칼럼 헤더에만 쓴다. */
+.card .title { font-size: 17px; font-weight: 450; line-height: 1.5; color: var(--fg);
+  overflow-wrap: anywhere; }
+.card .meta { color: var(--muted); font-size: 15px; font-weight: 400; margin-top: 6px;
+  font-variant-numeric: tabular-nums; }
+/* 폴더 맥락 — 항목 상태가 아니라 주변 정보. 배지보다 한 톤 낮게. */
+.card .ctx { color: var(--muted); font-size: 14px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.card .ctx.ask { color: var(--p1); font-weight: 700; }
+.pr { font-size: 14px; font-weight: 800; letter-spacing: 0.02em; }
+.pr-p0 { color: var(--p0); } .pr-p1 { color: var(--p1); }
+.pr-p2 { color: var(--p2); } .pr-p3, .pr-none { color: var(--p3); }
+.bk { font-size: 14px; font-weight: 600; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+
+/* 큐 대기 — 항목이 카드로 보이고, 지금 처리 중인 것은 테두리 빛(무채색)이 돈다 */
+/* 큐 대기 머리글의 "지금 처리" — 세션 카드 버튼과 같은 결, 크기만 머리글에 맞춘다. */
+#drain-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  font-family: var(--font); font-size: 14px; font-weight: 700;
+  padding: 5px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+  margin-left: 8px; vertical-align: 2px; }
+#drain-btn:hover { border-color: var(--muted); }
+#drain-btn:disabled { opacity: 0.5; cursor: default; }
+
+#queued-list { list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+#queued-list .qcard { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 13px; cursor: pointer; }
+#queued-list .qcard:hover { border-color: var(--muted); }
+#queued-list .qcard.failed { border-color: color-mix(in srgb, var(--danger) 55%, var(--line)); }
+#queued-list .qhead { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+#queued-list .qkind { color: var(--p2); }
+#queued-list .qstate { color: var(--fg); }
+#queued-list .qstate.fail { color: var(--danger); }
+#queued-list .qhead .bk { margin-left: auto; }
+#queued-list .qtitle { margin-top: 6px; font-size: 16px; color: var(--fg); overflow-wrap: anywhere; }
+
+/* 도구(Claude) 등록 항목·완료 보관함 — 평소엔 접힌 한 줄. 본문과 같은 무게로 보이지 않게. */
+#tool-area h2, #done-area h2 { margin: 0; }
+#tool-toggle, #done-toggle { border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; padding: 0; }
+#tool-toggle:hover, #done-toggle:hover { color: var(--fg); }
+/* display 를 주는 순간 UA 의 [hidden]{display:none} 이 무력해진다(author origin 이 이긴다).
+   지금은 감추기 전에 innerHTML 을 비워서 자국이 margin 뿐이지만, padding·테두리가 붙거나
+   비우지 않고 감추는 갈래가 하나 생기면 접어 둔 내용이 그대로 드러난다. 미리 못 박는다. */
+#tool-list[hidden], #done-list[hidden] { display: none; }
+#tool-list, #done-list { margin-top: 12px; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+#tool-list .card, #done-list .card { margin-bottom: 0; }
+/* 완료 카드는 한 톤 눌러 — 살아 있는 항목과 구분 */
+#done-list .card .title { color: var(--muted); }
+#done-list .card .acts { margin-top: 8px; }
+#done-list .card .acts button {
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  font-family: var(--font); font-size: 14px; font-weight: 700;
+  padding: 5px 11px; border-radius: 9px; cursor: pointer; }
+#done-list .card .acts button:hover { border-color: var(--muted); }
+#done-list .card .acts button:disabled { opacity: 0.5; cursor: default; }
+
+/* ── 시야 전환 ─────────────────────────────────────────────── */
+header .views { display: flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+header .views button {
+  font-family: var(--font); font-size: 15px; font-weight: 700; cursor: pointer;
+  background: var(--card); color: var(--muted); border: 0; padding: 7px 17px;
+}
+header .views button.on { background: var(--fg); color: var(--bg); }
+
+/* ── 현황판 — 5h·7d 가 가장 먼저 읽혀야 한다 ─────────────────── */
+#hud { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; margin-bottom: 18px; }
+#hud .gauges[hidden] { display: none; } /* 위 #tool-list 와 같은 이유 */
+#hud .gauges { display: flex; gap: 22px; }
+#hud .gauge { min-width: 210px; }
+#hud .gauge .lab { display: flex; align-items: baseline; gap: 8px; }
+#hud .gauge .lab .k { font-size: 16px; font-weight: 800; color: var(--muted); width: 28px; }
+#hud .gauge .lab .v { font-size: 27px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; }
+#hud .gauge .lab .r { font-size: 14.5px; color: var(--muted); margin-left: auto; }
+#hud .gauge .track { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 3px; }
+#hud .gauge .fill { height: 100%; border-radius: 99px; background: var(--ok); }
+#hud .gauge.warn .fill { background: var(--p1); }
+#hud .gauge.warn .lab .v { color: var(--p1); }
+#hud .gauge.hot .fill { background: var(--p0); }
+#hud .gauge.hot .lab .v { color: var(--p0); }
+#hud .counts { display: flex; gap: 16px; margin-left: auto; }
+#hud .cnt { text-align: right; }
+#hud .cnt b { display: block; font-size: 25px; font-weight: 800; letter-spacing: -1.1px; line-height: 1.1; }
+#hud .cnt span { font-size: 14px; font-weight: 700; color: var(--muted); }
+#hud .cnt.ask b { color: var(--p1); }
+#hud .cnt.busy b { color: var(--ok); }
+
+/* ── 세션 구역 — 크기가 아니라 자리로 나눈다 ──────────────────── */
+#session-bands h2 {
+  font-size: 15px; font-weight: 800; color: var(--muted);
+  letter-spacing: 0.3px; margin: 26px 0 10px;
+}
+#session-bands h2:first-child { margin-top: 0; }
+/* 카드 최소폭 440px — 화면 배율 80% 에서 한 줄에 7장이 되는 값이다. */
+.sgrid {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 11px;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+}
+@media (max-width: 520px) { .sgrid { grid-template-columns: 1fr; } }
+
+.scard {
+  position: relative; background: var(--card); border: 1px solid var(--line);
+  border-radius: 13px; padding: 13px 15px 0; min-height: 229px;
+  display: flex; flex-direction: column; gap: 7px; overflow: hidden;
+}
+/* 압정. ★ 을 쓰던 때는 옆의 ctx 링과 나란히 앉아 링을 꾸미는 표식처럼 읽혔다.
+   흐리게 두지도 않는다(예전 opacity 0.45 는 대비가 다크 2.53:1, 라이트 2.04:1 이었다) —
+   눌러야 하는 것은 보여야 한다. */
+.scard .pin {
+  position: absolute; top: 9px; right: 9px; z-index: 2;
+  display: inline-flex; cursor: pointer;
+  background: transparent; border: 0; padding: 3px; border-radius: 7px;
+  color: var(--muted);
+}
+.scard .pin .ico { width: 17px; height: 17px; }
+.scard .pin:hover { background: var(--surface); color: var(--fg); }
+.scard .pin:disabled { cursor: default; }
+/* 꽂아 둔 상태는 속을 채워서 알린다 — 색만으로는 두 상태가 잘 안 갈린다. */
+.scard.pinned .pin { color: var(--p1); }
+.scard.pinned .pin .ico { fill: currentColor; }
+/* 머리줄은 한 줄로 고정한다 — 줄바꿈되면 카드마다 높이가 달라진다. */
+/* 머리줄은 두 덩어리다 — 왼쪽은 "무슨 상태인가"(배지·시각), 오른쪽 끝은 "얼마나 찼나"(ctx 링).
+   눈이 좌우로 한 번씩만 가면 된다. 한 줄에 넷을 늘어놓으면 훑는 순서가 없어진다. */
+.scard .head { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0; flex: none; }
+.scard .head .badge { flex: none; }
+.scard .head .bk { font-size: 14px; color: var(--muted); flex: none; }
+/* 머리줄과 본문을 가르는 옅은 선. ctx 를 굵은 띠로 긋던 자리를 이것이 대신한다. */
+.scard .rule { height: 1px; background: var(--line); flex: none; margin: 5px 0 6px; }
+.scard .ttl {
+  font-size: 18.5px; font-weight: 700; letter-spacing: -0.35px; line-height: 1.32;
+  cursor: pointer; border-radius: 6px; margin: 0 -5px; padding: 0 5px; overflow-wrap: anywhere;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+}
+.scard .ttl:hover { background: var(--surface); }
+/* 직접 정한 제목은 앞에 표시를 둬서 자동 제목과 구분한다. */
+.scard .ttl.manual::before { content: '✎ '; color: var(--muted); font-weight: 400; }
+.scard .cw {
+  font-size: 14px; color: var(--muted); flex: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.scard .prev {
+  font-size: 14.5px; line-height: 1.5; color: var(--muted);
+  border-top: 1px dashed var(--line); padding-top: 7px; overflow-wrap: anywhere;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+}
+/* 위 여백은 본문(미리보기·폴더)과 단추를 갈라 준다 — 붙어 있으면 단추가 본문에 딸린 것처럼 읽힌다.
+   margin-top 은 auto 가 차지하고 있어(단추를 바닥으로 미는 몫) padding 으로 준다. */
+.scard .acts { display: flex; gap: 7px; margin-top: auto; padding: 15px 0 14px; flex: none; }
+.scard .acts button {
+  flex: 1; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  font-family: var(--font); font-size: 14.5px; font-weight: 700;
+  padding: 10px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.scard .acts button:hover { border-color: var(--muted); }
+.scard .acts button:disabled { opacity: 0.5; cursor: default; }
+/* ctx 링 — 머리줄 오른쪽 끝. 안에 수치를 담아 'ctx' 라는 글자 없이도 읽힌다.
+   전체폭 띠로 긋던 때는 카드에서 제목보다 그것이 먼저 눈에 들어왔다.
+   각도로 비율을 정확히 읽지는 못하지만 그 몫은 안의 숫자가 한다 — 링은 색으로 위험도만 알린다.
+   오른쪽 위 압정 자리를 비켜 앉힌다. */
+.scard .ctxring {
+  position: relative; width: 34px; height: 34px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; margin-left: auto; margin-right: 26px;
+  --ring: var(--ok);
+  background: conic-gradient(var(--ring) calc(var(--ctx) * 1%),
+    color-mix(in srgb, var(--fg) 26%, var(--card)) 0);
+}
+.scard .ctxring.warn { --ring: var(--p1); }
+.scard .ctxring.hot { --ring: var(--p0); }
+.scard .ctxring::before {
+  content: ''; position: absolute; inset: 3.5px; border-radius: 50%; background: var(--card);
+}
+.scard .ctxring b { position: relative; font-size: 12.5px; font-weight: 800; color: var(--fg); }
+
+/* 답변 대기는 면 전체를 물들인다 — 그 화면에서 눈이 먼저 가야 하는 하나. */
+/* 알림과 같은 --wait-* 토큰을 쓴다. 같은 상태를 두 곳에서 다르게 칠할 이유가 없고,
+   다크에서 밝은 앰버 면에 흰 글자를 얹던 것(대비가 거의 없었다)도 여기서 함께 풀린다. */
+.scard.ask { background: var(--wait-bg); border-color: var(--wait-bg); color: var(--wait-fg); }
+.scard.ask .cw, .scard.ask .head .bk, .scard.ask .prev { color: var(--wait-fg-dim); }
+.scard.ask .rule { background: color-mix(in srgb, currentColor 30%, transparent); }
+.scard.ask .prev { border-top-color: color-mix(in srgb, currentColor 30%, transparent); }
+.scard.ask .ttl:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.scard.ask .pin { color: currentColor; }
+.scard.ask .pin:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
+.scard.ask .acts button {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  color: currentColor;
+  border-color: color-mix(in srgb, currentColor 38%, transparent);
+}
+/* 주황 면 위에서는 링도 그 면에 맞춘다 — 안쪽 원과 빈 부분이 카드 색을 따라가야 한다. */
+.scard.ask .ctxring {
+  --ring: var(--wait-accent);
+  background: conic-gradient(var(--ring) calc(var(--ctx) * 1%),
+    color-mix(in srgb, currentColor 30%, transparent) 0);
+}
+.scard.ask .ctxring::before { background: var(--wait-bg); }
+.scard.ask .ctxring b { color: var(--wait-fg); }
+
+/* 고정 카드에는 테두리를 두르지 않는다. 안쪽 선을 넣었더니 작업 중 카드의 도는 빛과 겹쳐
+   지금 돌고 있는지가 안 보였다 — 테두리는 "작업 중" 한 가지에만 쓴다.
+   고정은 압정(위 .scard.pinned .pin)과 "고정" 구역에 모이는 것으로 이미 드러난다. */
+/* 멈춤을 흐리게 죽이지 않는다 — 다크모드에서 글자가 묻히고,
+   오래 멈춰 있는 것이 오히려 손봐야 할 것일 수 있다. 구분은 배지로만 한다. */
+
+/* ── 작업 중 카드 — 테두리를 도는 빛 + 은은한 glow 맥동 ──────────
+   세션 카드는 빛줄기 하나가 2.4초에 한 바퀴 돌고, glow 는 2.6초 주기로 숨쉬듯 밝아졌다
+   어두워진다. 색은 header 의 "테두리" 버튼으로 고른다(기본 초록).
+   보드 쪽 링(.card.running 과 #queued-list .qcard.running — 한 규칙에 함께 걸려 있다)은
+   3.2초로 더 느리다. 값이 서로 다르니 한쪽만 고치지 말 것. */
+@property --sweep { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+/* 전기(파랑·보라) 옵션 색 — 라이트/다크에서 톤을 달리한다.
+   테마 색처럼 media(자동)와 .dark(강제) 두 곳에 같은 값이 있어야 한다. */
+:root { --fx-e1: #2563eb; --fx-e2: #7c3aed; }
+@media (prefers-color-scheme: dark) { :root:not(.light) { --fx-e1: #38bdf8; --fx-e2: #a78bfa; } }
+:root.dark { --fx-e1: #38bdf8; --fx-e2: #a78bfa; }
+
+/* 빛줄기 색: a=머리, b=머리 바로 뒤, c=꼬리(테두리 색으로 섞여 사라짐) */
+:root {
+  --fx-a: var(--ok);
+  --fx-b: var(--ok);
+  --fx-c: color-mix(in srgb, var(--ok) 45%, var(--line));
+  --fx-glow: color-mix(in srgb, var(--ok) 55%, transparent);
+}
+:root.fx-elec {
+  --fx-a: var(--fx-e1);
+  --fx-b: var(--fx-e2);
+  --fx-c: color-mix(in srgb, var(--fx-e2) 70%, var(--line));
+  --fx-glow: color-mix(in srgb, var(--fx-e2) 55%, transparent);
+}
+:root.fx-mono {
+  --fx-a: color-mix(in srgb, var(--fg) 80%, var(--card));
+  --fx-b: var(--fx-a);
+  --fx-c: color-mix(in srgb, var(--fg) 35%, var(--line));
+  --fx-glow: color-mix(in srgb, var(--fg) 40%, transparent);
+}
+
+/* 테두리가 1px→2px 가 되는 만큼 padding 을 줄여 카드 크기를 지킨다 */
+/* 빛줄기를 굵고 길게 뽑는다. 2px 에 둘레의 16% 만 물들이던 때는 실측으로 애니메이션이
+   분명히 돌고 있는데도 "멈춰 있다" 로 읽혔다 — 움직임을 느끼려면 눈에 걸릴 만큼은 돼야 한다.
+   테두리 3px, 물드는 구간을 양쪽 26% 씩으로 넓히고 한 바퀴도 2.4초로 당긴다. */
+.scard.busy {
+  border: 3px solid transparent;
+  padding: 11px 13px 0;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--sweep),
+      var(--fx-a), var(--fx-b) 12%, var(--fx-c) 26%, var(--line) 42%,
+      var(--line) 58%, var(--fx-c) 74%, var(--fx-b) 88%, var(--fx-a)) border-box;
+  animation: fx-sweep 2.4s linear infinite, fx-pulse 2.6s ease-in-out infinite;
+}
+@keyframes fx-sweep { to { --sweep: 360deg; } }
+@keyframes fx-pulse {
+  0%, 100% { box-shadow: 0 0 10px -3px var(--fx-glow); }
+  50%      { box-shadow: 0 0 28px -2px var(--fx-glow); }
+}
+/* 항목 카드의 링은 항목 단위 진실(드레인 처리 중)만 쓴다 — 세션 busy 링은
+   폴더 단위 신호라 "이 항목을 작업 중"으로 오해돼 뺐다. 세션 링은 세션 목록 전용. */
+
+/* 처리 중(드레인) 카드 — 항상 무채색, 그리고 세션 카드보다 한 톤 조용하게.
+   흐린 회색 + glow 없이 회전만 — "기계가 알아서 돌리는 중"은 시선을 끌 일이 아니다.
+   지역 변수가 루트의 fx 색 옵션(초록/전기)을 덮으므로 색 버튼과 무관하다. */
+.card.running,
+#queued-list .qcard.running {
+  --fx-a: color-mix(in srgb, var(--fg) 55%, var(--card));
+  --fx-b: var(--fx-a);
+  --fx-c: color-mix(in srgb, var(--fg) 22%, var(--line));
+  border: 2px solid transparent;
+  padding: 10px 12px; /* 테두리 1px→2px 만큼 줄여 카드 크기 유지 */
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--sweep),
+      var(--fx-a), var(--fx-b) 8%, var(--fx-c) 16%, var(--line) 32%,
+      var(--line) 68%, var(--fx-c) 84%, var(--fx-b) 92%, var(--fx-a)) border-box;
+  animation: fx-sweep 3.2s linear infinite; /* glow 맥동 없음 */
+}
+/* 링 카드 보정 두 가지 —
+   1) 기본 카드의 왼쪽 3px 강조 테두리 몫까지 되살려 본문이 2px 밀리지 않게
+   2) 링이 테두리를 차지하므로 선택 표시는 바깥 outline 으로 */
+.card.running { padding-left: 14px; }
+.card.sel.running { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* OS 가 "애니메이션 줄이기" 를 켜 두면 따른다. 다만 사람이 보드에서 직접 "그래도 켜기" 를
+   누른 경우(:root.fx-force)에는 그 뜻을 우선한다 — 이 효과는 세션이 돌고 있다는 신호이고,
+   OS 설정이 뜻하지 않게 켜져 있어 신호가 통째로 죽는 일이 실제로 있었다. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.fx-force) .scard.busy,
+  :root:not(.fx-force) #queued-list .qcard.running,
+  :root:not(.fx-force) .card.running { animation: none; }
+}
+/* 그 상태를 알리는 한 줄. 켜져 있을 때만 뜬다.
+   display 를 주면 UA 의 [hidden]{display:none} 을 이겨 버린다 — hidden 인데도 빈 상자가
+   화면 맨 위에 늘 깔린다. 그래서 [hidden] 을 여기서 다시 못 박는다. */
+#fx-notice[hidden] { display: none; }
+#fx-notice {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 16px; font-size: 15px; color: var(--muted);
+}
+#fx-notice button {
+  font-family: var(--font); font-size: 14.5px; font-weight: 700; cursor: pointer;
+  background: var(--fg); color: var(--bg); border: 1px solid var(--fg);
+  border-radius: 8px; padding: 5px 13px;
+}
+
+.ico { width: 16px; height: 16px; flex: none; }
+
+.badge { font-size: 14px; font-weight: 700; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.badge.busy { background: var(--ok); color: #fff; }
+/* 답변 대기 배지는 **답변 대기 면 위에만** 붙는다(카드도 알림도 그 면을 깔고 있다).
+   그래서 여기서 곧장 --wait-accent 를 쓴다 — 면 쪽에서 다시 덮으려 하면
+   아래 다크 규칙(.badge.ask, 특정도가 더 높다)에 져서 토큰이 무력해진다. */
+.badge.ask { background: var(--wait-accent); color: var(--wait-accent-fg); }
+.badge.idle { background: var(--p2); color: #fff; }
+/* 에스컬레이션 진행 배지 — 세션 배지(면 색)와 구분되게 테두리형 위주 */
+.badge.esc-run { color: var(--fg); border: 1px solid var(--fg); }
+.badge.esc-fail { background: var(--danger); color: #fff; }
+.badge.esc-wait { color: var(--muted); border: 1px dashed var(--line); font-weight: 600; }
+.badge.esc-done { color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 55%, var(--line)); font-weight: 600; }
+/* .badge.ask 는 여기서 뺀다 — 글자색을 --wait-accent-fg 로 이미 정했고,
+   여기 두면 특정도가 더 높아 그 토큰을 덮어 버린다. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .badge.busy, :root:not(.light) .badge.idle,
+  :root:not(.light) .badge.esc-fail { color: #16161a; }
+}
+:root.dark .badge.busy, :root.dark .badge.idle,
+:root.dark .badge.esc-fail { color: #16161a; }
+
+/* 세션 알림 토스트 — 탭이 보일 때 OS 알림 대신 뜬다.
+   서랍(backdrop z30/panel z31)·오류 배너(z32)보다 위에 둔다 — 서랍을 열어 둔 채로도
+   다른 세션이 답을 기다리기 시작한 것은 보여야 한다. */
+/* 눈에 걸려야 제 몫을 한다 — 작으면 옆 화면에 띄워 둔 채로 놓친다.
+   폭·글자·그림자를 키우고, 뜰 때 한 번 밀어 올린다(움직임이 있어야 시야 가장자리에서 잡힌다). */
+#toasts {
+  position: fixed; right: 0; bottom: 0; z-index: 40;
+  display: flex; flex-direction: column; gap: 14px;
+  /* 아래로 몰아 쌓는다. flex-start 로 두면 넘칠 때 **맨 아래 = 방금 뜬** 알림이 잘려 나가는데,
+     스크롤도 없어서 보이지도 눌리지도 않는다 — 알림의 목적이 바로 그 한 장에서 무너진다. */
+  justify-content: flex-end;
+  /* 바깥 여백을 padding 으로 옮긴다. overflow 로 잘라야 하는데 여백이 밖에 있으면
+     그림자(40px 흐림)와 등장 움직임(14px 밀어 올림)이 상자 경계에서 잘린다. */
+  padding: 48px 22px 22px;
+  max-width: min(644px, 100vw);
+  /* 줄 제한을 뚫는 경우가 남더라도 화면 밖으로는 자라지 않게 막는다. */
+  max-height: 100vh; overflow: hidden;
+  /* 빈 상자가 화면 오른쪽 아래를 늘 덮고 있으므로 클릭은 통과시킨다 — 알림 자체만 받는다. */
+  pointer-events: none;
+}
+.toast { pointer-events: auto; }
+/* 카드와 같은 면·같은 테두리로 두면 보드 위에 떠도 뜬 줄을 모른다.
+   면을 한 단 띄우고 테두리를 또렷하게 준다 — 카드 테두리는 대비가 1.2:1 이라
+   "윤곽선이 보이는 것" 자체가 카드에 없는 신호가 된다. */
+.toast {
+  background: var(--toast-bg); color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--fg) 34%, var(--toast-bg));
+  border-radius: 16px; padding: 20px 24px; cursor: pointer;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 34%);
+  animation: toast-in 220ms ease-out;
+}
+.toast:hover { border-color: var(--fg); }
+/* 답을 기다리는 것(가야 함)은 면 전체를 물들인다 — 보드의 답변 대기 카드와 같은 어법이다.
+   끝난 것(안 가도 됨)은 평범한 면에 배지로만 알린다. */
+.toast.ask { background: var(--wait-bg); border-color: var(--wait-bg); color: var(--wait-fg); }
+.toast.ask .head .fd, .toast.ask .head .took, .toast.ask .prev { color: var(--wait-fg-dim); }
+.toast.ask .prev { border-top-color: color-mix(in srgb, currentColor 30%, transparent); }
+.toast.ask:hover { border-color: var(--wait-accent); }
+/* 머리줄 짜임은 보드 카드와 같다 — 배지, 폴더, 시간 */
+.toast .head { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+.toast .head .fd { color: var(--muted); font-size: 15px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.toast .head .took { margin-left: auto; color: var(--muted); font-size: 15px; flex: none; }
+/* 제목도 반드시 잘라야 한다. 자동 제목이 없으면 사용자 프롬프트 원문이 그대로 제목이 되는데
+   (sessions.mjs 의 titleFrom), 붙여넣은 스택 트레이스가 첫 프롬프트인 경우가 실제로 있다.
+   안 자르면 알림 한 장이 화면보다 높아지고, 위로 넘어간 부분은 보이지도 눌리지도 않는다. */
+.toast .ttl {
+  font-weight: 800; font-size: 23px; letter-spacing: -0.6px; line-height: 1.28;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  /* line-clamp 를 모르는 브라우저에서도 높이는 잡혀야 한다 — 알림은 고정 자리라
+     넘치면 화면 밖으로 나가 버린다. 줄 수와 같은 값이라 clamp 가 먹을 때는 아무 일도 안 한다. */
+  max-height: calc(1.28em * 3);
+}
+/* 마지막으로 시킨 말 — 두 줄까지만. 길면 알림이 읽을거리가 되어 버린다. */
+.toast .prev {
+  color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 11px;
+  /* 선 색은 알림 면(--toast-bg) 기준으로 잡는다. --line 은 카드 면에 맞춘 값이라
+     알림 면 위에서는 대비가 1.06:1 이라 사실상 안 보인다. */
+  padding-top: 11px; overflow-wrap: anywhere;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 20%, var(--toast-bg));
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  /* 위와 같은 이유. border-box 라 padding-top 11 과 border-top 1 을 함께 더한다 —
+     1px 을 빠뜨리면 clamp 가 먹는 브라우저에서도 둘째 줄 받침이 깎인다. */
+  max-height: calc(1.5em * 2 + 12px);
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+/* 켠 상태는 필터 버튼과 같은 방식으로 알린다(면을 뒤집는다) */
+header button#notify.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* 작업물(세부 파일) 뷰 — 패널 폼 아래, 읽기 전용 */
+#workview { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+#workview h3 { font-size: 15px; font-weight: 800; margin: 0 0 8px; color: var(--fg); }
+
+/* 추가 작업(재큐) — 작업물 아래, 같은 결의 구획 */
+#requeue { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+#requeue h3 { font-size: 15px; font-weight: 800; margin: 0 0 8px; color: var(--fg); }
+#requeue .muted { margin-bottom: 8px; color: var(--muted); font-size: 14px; }
+#queued-list li.muted { color: var(--muted); font-size: 14px; }
+#workview .drainline { font-size: 14px; color: var(--muted); margin-bottom: 8px;
+  font-variant-numeric: tabular-nums; }
+#workview .muted { color: var(--muted); font-size: 15px; }
+#workview > button { border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  font-family: var(--font); font-size: 14.5px; font-weight: 600;
+  padding: 5px 10px; border-radius: 8px; cursor: pointer; margin-bottom: 10px; }
+#workview > button:hover { border-color: var(--muted); }
+.md { font-size: 15px; color: var(--fg); line-height: 1.55; }
+.md p { margin: 6px 0; overflow-wrap: anywhere; }
+.md h3, .md h4, .md h5, .md h6 { margin: 12px 0 6px; font-size: 15.5px; font-weight: 800; }
+.md ul { margin: 6px 0; padding-left: 20px; }
+.md li { overflow-wrap: anywhere; }
+.md pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; overflow-x: auto; font-size: 14px; }
+.md blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--p1); color: var(--muted); }
+.md a { color: var(--p2); word-break: break-all; }
+.md code { background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
+  padding: 1px 5px; font-size: 13.5px; }
+
+/* 패널 = 서랍(drawer). 평소엔 없고, 카드/INBOX 줄을 고르면 우측에서 화면을 덮으며 열린다.
+   상시 점유가 없어 보드가 전체 폭을 쓰고, 열렸을 땐 넓게 쓴다. X·배경 클릭·Esc 로 닫힌다.
+   열림/닫힘은 class(open) 전환 — 닫힐 때도 미끄러져 나가야 어색하지 않다. */
+#backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 30;
+  opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+#backdrop.open { opacity: 1; pointer-events: auto; }
+/* 서랍이 열려 있는 동안 뒤 화면은 흐르지 않는다 — 서랍 스크롤과의 간섭 차단.
+   스크롤바 자리는 항상 확보해 서랍을 여닫을 때 보드가 가로로 밀리지 않게 한다. */
+html { scrollbar-gutter: stable; }
+body.drawer-open { overflow: hidden; }
+#panel { position: fixed; right: 0; top: 0; height: 100%; overflow: auto; overscroll-behavior: contain;
+  /* 화면의 40% — 넓은 모니터에서 시원하게, 좁은 창에서는 92vw 로 덮는다 */
+  width: clamp(640px, 40vw, 1100px); max-width: 92vw;
+  background: var(--surface); border: 0; border-left: 1px solid var(--line); border-radius: 0;
+  padding: 20px; margin-bottom: 0; color: var(--muted); font-size: 16px; z-index: 31;
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.18);
+  transform: translateX(102%);
+  visibility: hidden;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.24s; }
+#panel.open { transform: none; visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  #backdrop, #panel { transition: none; }
+}
+#panel .drawer-head { display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; }
+#panel .pdesc { color: var(--muted); font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+#panel .drawer-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--fg); }
+#panel .drawer-head .close { border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  font-family: var(--font); font-size: 16px; font-weight: 700; line-height: 1;
+  padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+#panel .drawer-head .close:hover { border-color: var(--muted); }
+.form label { display: block; margin-bottom: 13px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.form input, .form select, .form textarea {
+  width: 100%; padding: 8px 11px; margin-top: 5px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--fg);
+  font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.55;
+}
+.form textarea { resize: vertical; }
+.form .row { display: flex; gap: 8px; }
+.form button { flex: 1; padding: 9px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--card); color: var(--fg); font-family: var(--font); font-size: 16px;
+  font-weight: 700; cursor: pointer; }
+.slugline { margin-top: 14px; font-size: 14.5px; color: var(--muted); overflow-wrap: anywhere; }

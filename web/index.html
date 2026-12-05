@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>samwise</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <!-- 앱 창 제목줄 색 — 배경과 한 몸으로(초록은 아이콘만). 라이트/다크 각각. -->
+  <meta name="theme-color" content="#f6f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1b21" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header>
+    <h1>samwise</h1>
+    <div class="views">
+      <button data-view="sessions" class="on" title="떠 있는 세션 — 기본 화면입니다">세션</button>
+      <button data-view="board" title="INBOX·항목·큐 — 던져넣은 것을 정리하는 화면입니다">보드</button>
+    </div>
+    <div class="filters">
+      <button data-bucket="all" class="on">전체</button>
+      <button data-bucket="work">work</button>
+      <button data-bucket="personal">personal</button>
+    </div>
+    <form id="capture">
+      <input id="capture-text" type="text" placeholder="던져넣기 — 대충 적어도 됩니다" autocomplete="off">
+      <button type="submit">추가</button>
+    </form>
+    <button id="reload" title="5초마다 저절로 갱신됩니다. 지금 바로 다시 읽으려면 누르세요.">새로고침</button>
+    <button id="theme" title="화면 색을 고릅니다 — 자동은 OS 설정을 따라갑니다">테마: 자동</button>
+    <button id="fx" title="작업 중 세션 카드의 테두리 빛 색을 고릅니다">테두리: 초록</button>
+    <button id="notify" title="세션이 답을 기다리거나 일을 마치면 알립니다. 보드를 보고 있으면 화면 안에, 다른 창을 보고 있으면 윈도우 알림으로 (이 보드가 열려 있는 동안만)">알림: 끔</button>
+    <button id="help" title="samwise 사용법 — 흐름과 화면 구성 설명">도움말</button>
+  </header>
+
+  <div id="error" hidden></div>
+  <div id="stale-banner" hidden>고치던 내용이 있어 갱신을 미뤘습니다 — 저장하면 최신 내용을 불러옵니다.</div>
+  <div id="triage-banner" hidden>터미널에서 <code>/samwise triage</code> 가 진행 중입니다 — 승격은 끝난 뒤에 하세요.</div>
+
+  <!-- 보드 시야 — 던져넣은 것을 정리하는 화면. 머리글의 [보드] 로 넘어간다. -->
+  <div id="board-view" hidden>
+  <section id="inbox-area">
+    <h2>INBOX <span id="inbox-count"></span></h2>
+    <div id="overflow-banner" hidden></div>
+    <ul id="inbox-list"></ul>
+  </section>
+
+  <main id="board"></main>
+
+  <section id="queued-area" hidden>
+    <h2>큐 대기 <button id="drain-btn" title="대기 중인 조사·프로토타입을 백그라운드로 처리합니다 — 기계는 켜 두세요">지금 처리</button></h2>
+    <ul id="queued-list"></ul>
+  </section>
+
+  <section id="tool-area" hidden>
+    <h2><button id="tool-toggle" title="도구(Claude)가 스스로 등록한 유지보수 항목 — 평소엔 접어 둡니다"></button></h2>
+    <div id="tool-list" hidden></div>
+  </section>
+
+  <section id="done-area" hidden>
+    <h2><button id="done-toggle" title="완료 처리된 항목 — 실수로 완료했으면 여기서 되살립니다"></button></h2>
+    <div id="done-list" hidden></div>
+  </section>
+
+  </div>
+
+  <!-- 세션 시야 — 기본 화면. 크기가 아니라 구역으로 나눈다. -->
+  <div id="session-view">
+    <!-- OS 가 애니메이션을 줄이도록 돼 있어 작업 중 표시가 멈춰 있을 때만 뜬다. -->
+    <div id="fx-notice" hidden></div>
+    <div id="hud">
+      <div class="gauges" id="gauges" hidden></div>
+      <div class="counts" id="session-counts"></div>
+    </div>
+    <div id="session-bands"></div>
+    <p id="session-empty" hidden>떠 있는 세션이 없습니다.</p>
+  </div>
+
+  <div id="backdrop"></div>
+  <aside id="panel"></aside>
+
+  <!-- 세션 알림 — 탭이 보일 때는 OS 알림 대신 여기에 쌓인다(권한도, 방해도 없다). -->
+  <div id="toasts"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

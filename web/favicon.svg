@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- samwise = 아이디어를 돌보는 정원사 — 초록 바탕에 새싹 -->
+  <rect width="100" height="100" rx="22" fill="#15803d"/>
+  <path d="M50 82 V46" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M50 54 C36 54 27 45 25 31 C39 31 50 40 50 54 Z" fill="#fff"/>
+  <path d="M50 46 C50 30 61 21 76 20 C74 36 64 46 50 46 Z" fill="#fff"/>
+</svg>

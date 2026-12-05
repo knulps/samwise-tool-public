@@ -1,0 +1,15 @@
+{
+  "name": "samwise",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "samwise": "bin/samwise.mjs"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "^2.5.0"
+  }
+}

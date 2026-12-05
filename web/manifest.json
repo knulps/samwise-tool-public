@@ -1,0 +1,13 @@
+{
+  "name": "samwise",
+  "short_name": "samwise",
+  "description": "개인 아이디어·플랜 비서 보드",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e8e8ee",
+  "theme_color": "#f6f6f9",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

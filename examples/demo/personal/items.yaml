@@ -1,0 +1,16 @@
+- title: 독서 기록 화면 구상하기
+  slug: reading-log
+  type: idea
+  status: open
+  bucket: personal
+  created: '2026-07-10'
+  priority: p1
+  tags: [reading]
+- title: 즐겨찾는 산책 코스 기록하기
+  slug: walking-routes
+  type: idea
+  status: someday
+  bucket: personal
+  created: '2026-07-29'
+  priority: p3
+  tags: [weekend]

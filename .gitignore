@@ -1,0 +1,11 @@
+node_modules/
+.gstack/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.jsonl
+/.claude/
+/samwise-data/

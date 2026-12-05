@@ -1,0 +1,25 @@
+- title: 샘플 로그를 로컬 파일로 내보내기
+  slug: export-sample-logs
+  type: task
+  status: open
+  bucket: work
+  created: '2026-07-20'
+  due: '2026-07-31'
+  priority: p1
+  tags: [demo, export]
+- title: 가상 팀의 문서 카탈로그 정리
+  slug: organize-demo-catalog
+  type: task
+  status: open
+  bucket: work
+  created: '2026-07-10'
+  priority: p2
+  tags: [docs]
+- title: 대시보드 빈 화면 문구 작성
+  slug: dashboard-empty-state
+  type: task
+  status: done
+  bucket: work
+  created: '2026-07-28'
+  priority: p2
+  tags: [design]
